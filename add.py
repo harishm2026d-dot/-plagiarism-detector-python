@@ -1,32 +1,15 @@
-# Plagiarism Detector Web App 🔍
+from difflib import SequenceMatcher
+import streamlit as st
 
-An interactive web application built with **Python**, **Streamlit**, and Python's built-in **`difflib`** library that calculates the text similarity percentage between two inputs.
+st.title("Plagiarism Detector")
 
----
+doc1 = st.text_area("Enter Text 1:", height=150)
+doc2 = st.text_area("Enter Text 2:", height=150)
 
-## 🚀 Live Demo
-🔗 **[View Live Web App](https://your-app-url.streamlit.app/)** *(Replace with your actual Streamlit link)*
-
----
-
-## 📌 Features
-* **Interactive UI:** Enter or paste two pieces of text directly into the web interface.
-* **Instant Calculation:** Computes text similarity in real-time on button click.
-* **Built-in Sequence Matching:** Uses Python's native `difflib.SequenceMatcher` without heavy external machine learning dependencies.
-* **Responsive Feedback:** Displays color-coded similarity status alerts based on the match percentage.
-
----
-
-## 🛠️ Tech Stack
-* **Language:** Python 3.x
-* **Framework:** Streamlit
-* **Core Algorithm:** `difflib` (`SequenceMatcher`)
-* **Deployment:** Streamlit Community Cloud
-
----
-
-## 📂 Project Structure
-```text
-├── app.py              # Main Streamlit application
-├── requirements.txt    # Deployment dependencies (streamlit)
-└── README.md           # Documentation
+if st.button("Check Similarity"):
+    if doc1.strip() and doc2.strip():
+        matches = SequenceMatcher(None, doc1, doc2).ratio()
+        result = matches * 100
+        st.success(f"The plagiarized content is {result:.2f}%")
+    else:
+        st.warning("Please enter text in both fields.")
