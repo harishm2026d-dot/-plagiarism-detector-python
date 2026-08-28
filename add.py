@@ -1,11 +1,13 @@
-import streamlit as st
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
+from difflib import SequenceMatcher
 
-text1 = st.text_area("First Document")
-text2 = st.text_area("Second Document")
+# Open and read both text files
+with open("demo1.txt") as one_file, open("demo2.txt") as two_file:
+    data_file1 = one_file.read()
+    data_file2 = two_file.read()
 
-if st.button("Check"):
-    matrix = TfidfVectorizer().fit_transform([text1, text2])
-    score = cosine_similarity(matrix[0:1], matrix[1:2])[0][0] * 100
-    st.write(f"Similarity: {score:.2f}%")
+    # Calculate the similarity ratio
+    matches = SequenceMatcher(None, data_file1, data_file2).ratio()
+    result = matches * 100
+
+    # Print the percentage
+    print(f"The plagiarized content is {result}%")
