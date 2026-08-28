@@ -1,6 +1,6 @@
-# Plagiarism Detector Web App 🔍
+# Multi-Modal Plagiarism Detector 🔍
 
-An interactive web application built with **Python**, **Streamlit**, and Python's built-in **`difflib`** library that calculates the text similarity percentage between two inputs.
+An interactive web application built with **Python**, **Streamlit**, and **Tesseract OCR** that checks text similarity across typed text, uploaded text files (`.txt`), and scanned images/photos (`.png`, `.jpg`, `.jpeg`).
 
 ---
 
@@ -10,23 +10,25 @@ An interactive web application built with **Python**, **Streamlit**, and Python'
 ---
 
 ## 📌 Features
-* **Interactive UI:** Enter or paste two pieces of text directly into the web interface.
-* **Instant Calculation:** Computes text similarity in real-time on button click.
-* **Built-in Sequence Matching:** Uses Python's native `difflib.SequenceMatcher` without heavy external machine learning dependencies.
-* **Responsive Feedback:** Displays color-coded similarity status alerts based on the match percentage.
+* **Multi-Format Input:** Accepts direct text input, text files (`.txt`), or image uploads.
+* **Optical Character Recognition (OCR):** Extracts text from images and screenshots automatically using `pytesseract`.
+* **Instant Similarity Calculation:** Computes text similarity percentage in real time using `difflib.SequenceMatcher`.
+* **Zero Heavy ML Overhead:** Fast, lightweight execution suitable for cloud and mobile deployment.
 
 ---
 
 ## 🛠️ Tech Stack
 * **Language:** Python 3.x
-* **Framework:** Streamlit
-* **Core Algorithm:** `difflib` (`SequenceMatcher`)
-* **Deployment:** Streamlit Community Cloud
+* **Web Framework:** Streamlit
+* **Image Processing & OCR:** Pillow (PIL), Pytesseract (Tesseract OCR)
+* **Algorithm:** `difflib` (`SequenceMatcher`)
+* **Hosting:** Streamlit Community Cloud
 
 ---
 
 ## 📂 Project Structure
 ```text
 ├── app.py              # Main Streamlit application
-├── requirements.txt    # Deployment dependencies (streamlit)
+├── requirements.txt    # Python packages (streamlit, Pillow, pytesseract)
+├── packages.txt        # System-level dependencies (tesseract-ocr)
 └── README.md           # Documentation
