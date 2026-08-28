@@ -1,25 +1,32 @@
-# Plagiarism Detector using Python
+# Plagiarism Detector Web App 🔍
 
-A simple Python script that compares the text contents of two files and calculates their percentage similarity using the built-in `difflib` library.
+An interactive web application built with **Python**, **Streamlit**, and Python's built-in **`difflib`** library that calculates the text similarity percentage between two inputs.
+
+---
+
+## 🚀 Live Demo
+🔗 **[View Live Web App](https://your-app-url.streamlit.app/)** *(Replace with your actual Streamlit link)*
 
 ---
 
 ## 📌 Features
-- **Zero External Dependencies:** Built using Python's standard library (`difflib`).
-- **File Comparison:** Reads two text files directly from the directory.
-- **Percentage Score:** Uses `SequenceMatcher` to compute the ratio of matching sequences and outputs the similarity percentage.
+* **Interactive UI:** Enter or paste two pieces of text directly into the web interface.
+* **Instant Calculation:** Computes text similarity in real-time on button click.
+* **Built-in Sequence Matching:** Uses Python's native `difflib.SequenceMatcher` without heavy external machine learning dependencies.
+* **Responsive Feedback:** Displays color-coded similarity status alerts based on the match percentage.
 
 ---
 
-## 🛠️ Built With
-- **Language:** Python 3.x
-- **Core Module:** `difflib` (`SequenceMatcher`)
+## 🛠️ Tech Stack
+* **Language:** Python 3.x
+* **Framework:** Streamlit
+* **Core Algorithm:** `difflib` (`SequenceMatcher`)
+* **Deployment:** Streamlit Community Cloud
 
 ---
 
 ## 📂 Project Structure
 ```text
-├── main.py        # Main Python script
-├── demo1.txt      # First text file
-├── demo2.txt      # Second text file
-└── README.md      # Project documentation
+├── app.py              # Main Streamlit application
+├── requirements.txt    # Deployment dependencies (streamlit)
+└── README.md           # Documentation
