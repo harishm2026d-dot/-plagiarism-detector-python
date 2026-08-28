@@ -1,15 +1,31 @@
 from difflib import SequenceMatcher
+from PIL import Image
+import pytesseract
 import streamlit as st
 
 st.title("Plagiarism Detector")
 
-doc1 = st.text_area("Enter Text 1:", height=150)
-doc2 = st.text_area("Enter Text 2:", height=150)
+
+# Reads typed text, a .txt file, or text from an image
+def get_text(label):
+    file = st.file_uploader(
+        f"Upload file or photo ({label})", type=["txt", "png", "jpg", "jpeg"]
+    )
+    text = st.text_area(f"Or enter text ({label})")
+
+    if file:
+        if file.type.startswith("image"):
+            return pytesseract.image_to_string(Image.open(file))
+        return file.read().decode("utf-8")
+    return text
+
+
+doc1 = get_text("Document 1")
+doc2 = get_text("Document 2")
 
 if st.button("Check Similarity"):
     if doc1.strip() and doc2.strip():
-        matches = SequenceMatcher(None, doc1, doc2).ratio()
-        result = matches * 100
-        st.success(f"The plagiarized content is {result:.2f}%")
+        score = SequenceMatcher(None, doc1, doc2).ratio() * 100
+        st.write(f"The plagiarized content is {score:.2f}%")
     else:
-        st.warning("Please enter text in both fields.")
+        st.warning("Please provide both inputs.")
