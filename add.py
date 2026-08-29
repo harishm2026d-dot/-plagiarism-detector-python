@@ -6,17 +6,21 @@ import streamlit as st
 st.markdown(
     """
     <style>
-    .stApp {
+    [data-testid="stAppViewContainer"] {
         background-image: url("https://i.pinimg.com/your-image-link-here.jpg");
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
         background-attachment: fixed;
     }
+    [data-testid="stHeader"] {
+        background: rgba(0,0,0,0);
+    }
     </style>
     """,
     unsafe_allow_html=True,
 )
+
 
 st.title("Plagiarism Detector")
 
