@@ -7,7 +7,7 @@ st.markdown(
     """
     <style>
     .stApp {
-        background-image: url("https://i.pinimg.com/your-image-link-here.jpg");
+        background-image: url(https://i.pinimg.com/your-image-link-here.jpg);
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
