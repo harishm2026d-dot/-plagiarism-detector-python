@@ -3,6 +3,7 @@ from PIL import Image
 import pytesseract
 import streamlit as st
 
+# Custom CSS for Pinterest background
 st.markdown(
     """
     <style>
@@ -20,7 +21,6 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
-
 
 st.title("Plagiarism Detector")
 
