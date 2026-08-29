@@ -8,7 +8,7 @@ st.markdown(
     """
     <style>
     [data-testid="stAppViewContainer"] {
-        background-image: url("https://i.pinimg.com/your-image-link-here.jpg");
+        background-image: url("https://pin.it/5On4pAXp5");
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
