@@ -3,27 +3,7 @@ from PIL import Image
 import pytesseract
 import streamlit as st
 
-# Custom CSS for Pinterest background
-st.markdown(
-    """
-    <style>
-    [data-testid="stAppViewContainer"] {
-        background-image: url("https://pin.it/5On4pAXp5");
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        background-attachment: fixed;
-    }
-    [data-testid="stHeader"] {
-        background: rgba(0,0,0,0);
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
-
 st.title("Plagiarism Detector")
-
 
 # Reads typed text, a .txt file, or text from an image
 def get_text(label):
